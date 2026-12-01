@@ -333,6 +333,9 @@ code, .mono {
 
 .heatmap-svg {
   display: block;
+  width: 100%;
+  height: auto;
+  min-width: 720px;
 }
 
 .hm-label {

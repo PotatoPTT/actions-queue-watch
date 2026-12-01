@@ -207,15 +207,13 @@
 
     const totalDays = Math.floor((todayUtc - startSunday) / 86400000) + 1;
     const numWeeks = Math.ceil(totalDays / 7);
-    const width = leftPad + numWeeks * step + 6;
+    const width = leftPad + numWeeks * step - gap;
     const height = topPad + 7 * step + 4;
 
     const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const svgNS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(svgNS, "svg");
     svg.setAttribute("class", "heatmap-svg");
-    svg.setAttribute("width", String(width));
-    svg.setAttribute("height", String(height));
     svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
 
     let lastMonth = -1;
