@@ -3,7 +3,6 @@
     summary: null,
     tz: "utc",
     theme: localStorage.getItem("aqw-theme") || "dark",
-    scale: "severity",
     hourlyWindow: "30d",
     recentFilter: "all",
     selectedDay: null,
@@ -19,8 +18,6 @@
     heatmapTitle: document.getElementById("heatmap-title"),
     heatmapRoot: document.getElementById("heatmap-root"),
     heatmapLegend: document.getElementById("heatmap-legend"),
-    scaleSeverity: document.getElementById("scale-severity"),
-    scaleGithub: document.getElementById("scale-github"),
     dayInspector: document.getElementById("day-inspector"),
     dayInspectorTitle: document.getElementById("day-inspector-title"),
     dayInspectorMeta: document.getElementById("day-inspector-meta"),
@@ -104,20 +101,14 @@
 
   function getCellColor(dayData) {
     if (!dayData || dayData.count === 0) {
-      return state.scale === "severity" ? getCssVar("--sev-0") : getCssVar("--gh-0");
+      return getCssVar("--sev-0");
     }
     const avg = dayData.avg_s;
-    if (state.scale === "severity") {
-      if (avg < 900) return getCssVar("--sev-1");
-      if (avg < 3600) return getCssVar("--sev-2");
-      if (avg < 14400) return getCssVar("--sev-3");
-      if (avg < 28800) return getCssVar("--sev-4");
-      return getCssVar("--sev-5");
-    }
-    if (avg < 900) return getCssVar("--gh-1");
-    if (avg < 3600) return getCssVar("--gh-2");
-    if (avg < 14400) return getCssVar("--gh-3");
-    return getCssVar("--gh-4");
+    if (avg < 900) return getCssVar("--sev-1");
+    if (avg < 3600) return getCssVar("--sev-2");
+    if (avg < 14400) return getCssVar("--sev-3");
+    if (avg < 28800) return getCssVar("--sev-4");
+    return getCssVar("--sev-5");
   }
 
   function renderKpis() {
@@ -294,26 +285,18 @@
     els.heatmapRoot.innerHTML = "";
     els.heatmapRoot.appendChild(svg);
 
-    if (state.scale === "severity") {
-      const swatches = [
-        { color: getCssVar("--sev-0"), label: "No data" },
-        { color: getCssVar("--sev-1"), label: "<15m" },
-        { color: getCssVar("--sev-2"), label: "15m–1h" },
-        { color: getCssVar("--sev-3"), label: "1h–4h" },
-        { color: getCssVar("--sev-4"), label: "4h–8h" },
-        { color: getCssVar("--sev-5"), label: ">8h" },
-      ];
-      els.heatmapLegend.innerHTML =
-        `<span>&lt;15m</span>` +
-        swatches.map((x) => `<span class="legend-swatch" style="background:${x.color}" title="${x.label}"></span>`).join("") +
-        `<span>&gt;8h</span>`;
-    } else {
-      const swatches = ["--gh-0", "--gh-1", "--gh-2", "--gh-3", "--gh-4"].map((v) => getCssVar(v));
-      els.heatmapLegend.innerHTML =
-        `<span>Less</span>` +
-        swatches.map((c) => `<span class="legend-swatch" style="background:${c}"></span>`).join("") +
-        `<span>More</span>`;
-    }
+    const swatches = [
+      { color: getCssVar("--sev-0"), label: "No data" },
+      { color: getCssVar("--sev-1"), label: "<15m" },
+      { color: getCssVar("--sev-2"), label: "15m–1h" },
+      { color: getCssVar("--sev-3"), label: "1h–4h" },
+      { color: getCssVar("--sev-4"), label: "4h–8h" },
+      { color: getCssVar("--sev-5"), label: ">8h" },
+    ];
+    els.heatmapLegend.innerHTML =
+      `<span>&lt;15m</span>` +
+      swatches.map((x) => `<span class="legend-swatch" style="background:${x.color}" title="${x.label}"></span>`).join("") +
+      `<span>&gt;8h</span>`;
   }
 
   async function openDayInspector(isoDate) {
@@ -687,18 +670,6 @@
       state.tz = "local";
       setActiveButton([els.tzUtc, els.tzLocal], els.tzLocal);
       renderAll();
-    });
-
-    els.scaleSeverity.addEventListener("click", () => {
-      state.scale = "severity";
-      setActiveButton([els.scaleSeverity, els.scaleGithub], els.scaleSeverity);
-      renderHeatmap();
-    });
-
-    els.scaleGithub.addEventListener("click", () => {
-      state.scale = "github";
-      setActiveButton([els.scaleSeverity, els.scaleGithub], els.scaleGithub);
-      renderHeatmap();
     });
 
     els.hourly30d.addEventListener("click", () => {
