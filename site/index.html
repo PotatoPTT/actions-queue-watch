@@ -75,7 +75,7 @@
       <div class="box-header">
         <div>
           <h2 id="heatmap-title" class="box-title">Queue delay activity in the last year</h2>
-          <p class="box-subtitle">Daily average scheduler queue delay (`created_at - scheduled_at`). Click any active day to inspect its probes.</p>
+          <p class="box-subtitle">Daily average scheduler queue delay (<code>created_at - scheduled_at</code>). Click any active day to inspect its probes.</p>
         </div>
         <div class="btn-group" role="group" aria-label="Heatmap palette">
           <button id="scale-severity" class="btn-seg is-active" type="button">Severity</button>
@@ -107,7 +107,7 @@
         <div class="box-header">
           <div>
             <h2 class="box-title">Delay by Hour of Day</h2>
-            <p class="box-subtitle">Average scheduler delay across all 24 hours (`:00` vs peak `:23`)</p>
+            <p class="box-subtitle">Average scheduler delay across all 24 hours (<code>:00</code> vs peak <code>:23</code>)</p>
           </div>
           <div class="btn-group" role="group" aria-label="Hourly window">
             <button id="hourly-30d" class="btn-seg is-active" type="button">30d</button>
@@ -120,7 +120,7 @@
       <article class="box">
         <div class="box-header">
           <div>
-            <h2 class="box-title">Peak Hours: `:00` vs `:23`</h2>
+            <h2 class="box-title">Peak Hours: <code>:00</code> vs <code>:23</code></h2>
             <p class="box-subtitle">Does scheduling off the top of the hour reduce queue lag?</p>
           </div>
         </div>
@@ -129,8 +129,8 @@
             <thead>
               <tr>
                 <th>Hour</th>
-                <th>`:00` Avg</th>
-                <th>`:23` Avg</th>
+                <th><code>:00</code> Avg</th>
+                <th><code>:23</code> Avg</th>
                 <th>Delta</th>
               </tr>
             </thead>
@@ -158,7 +158,7 @@
       <div class="box-header">
         <div>
           <h2 class="box-title">Recent Scheduled Probes</h2>
-          <p class="box-subtitle">Latest 60 recorded `schedule` runs with scheduler lag and runner startup wait</p>
+          <p class="box-subtitle">Latest 60 recorded <code>schedule</code> runs with scheduler lag and runner startup wait</p>
         </div>
         <div class="btn-group" role="group" aria-label="Probe filter">
           <button id="filter-all" class="btn-seg is-active" type="button">All</button>

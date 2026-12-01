@@ -219,16 +219,22 @@
     svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
 
     let lastMonth = -1;
+    let lastLabelWeek = -3;
     for (let w = 0; w < numWeeks; w++) {
       const weekDate = new Date(startSunday.getTime() + w * 7 * 86400000);
       const m = weekDate.getUTCMonth();
-      if (m !== lastMonth && w < numWeeks - 1) {
-        const text = document.createElementNS(svgNS, "text");
-        text.setAttribute("x", String(leftPad + w * step));
-        text.setAttribute("y", "12");
-        text.setAttribute("class", "hm-label");
-        text.textContent = months[m];
-        svg.appendChild(text);
+      if (m !== lastMonth) {
+        const nextWeekMonth = new Date(startSunday.getTime() + (w + 2) * 7 * 86400000).getUTCMonth();
+        const isTinyLeadingSlice = w === 0 && nextWeekMonth !== m;
+        if (!isTinyLeadingSlice && w < numWeeks - 1 && w - lastLabelWeek >= 3) {
+          const text = document.createElementNS(svgNS, "text");
+          text.setAttribute("x", String(leftPad + w * step));
+          text.setAttribute("y", "12");
+          text.setAttribute("class", "hm-label");
+          text.textContent = months[m];
+          svg.appendChild(text);
+          lastLabelWeek = w;
+        }
         lastMonth = m;
       }
     }
