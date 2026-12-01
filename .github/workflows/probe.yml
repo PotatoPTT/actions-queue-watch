@@ -1,0 +1,152 @@
+name: Queue Watch Probe
+
+on:
+  schedule:
+    # 24 top-of-hour UTC probes (00:00 .. 23:00)
+    - cron: '0 0 * * *'
+    - cron: '0 1 * * *'
+    - cron: '0 2 * * *'
+    - cron: '0 3 * * *'
+    - cron: '0 4 * * *'
+    - cron: '0 5 * * *'
+    - cron: '0 6 * * *'
+    - cron: '0 7 * * *'
+    - cron: '0 8 * * *'
+    - cron: '0 9 * * *'
+    - cron: '0 10 * * *'
+    - cron: '0 11 * * *'
+    - cron: '0 12 * * *'
+    - cron: '0 13 * * *'
+    - cron: '0 14 * * *'
+    - cron: '0 15 * * *'
+    - cron: '0 16 * * *'
+    - cron: '0 17 * * *'
+    - cron: '0 18 * * *'
+    - cron: '0 19 * * *'
+    - cron: '0 20 * * *'
+    - cron: '0 21 * * *'
+    - cron: '0 22 * * *'
+    - cron: '0 23 * * *'
+    # 8 off-minute (:23) probes at known global peak UTC hours
+    - cron: '23 0 * * *'
+    - cron: '23 6 * * *'
+    - cron: '23 9 * * *'
+    - cron: '23 10 * * *'
+    - cron: '23 12 * * *'
+    - cron: '23 14 * * *'
+    - cron: '23 18 * * *'
+    - cron: '23 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Capture runner start timestamp
+        run: |
+          echo "STARTED_AT=$(date -u +'%Y-%m-%dT%H:%M:%SZ')" >> "$GITHUB_ENV"
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Record scheduled probe with push retry
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CRON_EXPR: ${{ github.event.schedule }}
+        run: |
+          CREATED_AT=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}" --jq '.created_at' 2>/dev/null || true)
+          if [ -z "$CREATED_AT" ]; then
+            CREATED_AT="$STARTED_AT"
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          for attempt in 1 2 3 4 5 6; do
+            git pull --rebase origin main
+            python3 scripts/record_probe.py record \
+              --data-dir data \
+              --repo "${{ github.repository }}" \
+              --cron "$CRON_EXPR" \
+              --created-at "$CREATED_AT" \
+              --started-at "$STARTED_AT" \
+              --run-id "${{ github.run_id }}"
+
+            git add data/
+            if git diff --cached --quiet; then
+              echo "No changes to commit."
+              exit 0
+            fi
+
+            git commit -m "data: record probe ($CRON_EXPR) [skip ci]"
+            if git push origin main; then
+              echo "Pushed probe data on attempt $attempt."
+              exit 0
+            fi
+
+            echo "Push collision on attempt $attempt; resetting and retrying..."
+            git reset --hard HEAD~1
+            sleep $(( (RANDOM % 5) + 2 ))
+          done
+
+          echo "Failed to push probe data after 6 attempts."
+          exit 1
+
+      - name: Rebuild summary on manual dispatch
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          python3 scripts/record_probe.py rebuild \
+            --data-dir data \
+            --repo "${{ github.repository }}"
+
+          git add data/
+          if ! git diff --cached --quiet; then
+            git commit -m "data: rebuild summary [skip ci]"
+            git push origin main
+          else
+            echo "Summary already up to date."
+          fi
+
+  deploy-pages:
+    needs: probe
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Stage site and data
+        run: |
+          mkdir -p _site
+          cp -r site/. _site/
+          cp -r data _site/data
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

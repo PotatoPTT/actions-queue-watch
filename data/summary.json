@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "repo": "PotatoPTT/actions-queue-watch",
+  "updated_at": "2026-12-01T23:10:38Z",
+  "total_probes": 0,
+  "tracked_days": 0,
+  "peak_hours_utc": [
+    0,
+    6,
+    9,
+    10,
+    12,
+    14,
+    18,
+    20
+  ],
+  "off_minute": 23,
+  "latest": null,
+  "windows": {
+    "24h": null,
+    "7d": null,
+    "30d": null,
+    "all": null
+  },
+  "calendar": {},
+  "daily_trend": [],
+  "hourly_30d": [
+    {
+      "hour_utc": 0,
+      "is_peak_slot": true,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 1,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 2,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 3,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 4,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 5,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 6,
+      "is_peak_slot": true,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 7,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 8,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 9,
+      "is_peak_slot": true,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 10,
+      "is_peak_slot": true,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 11,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 12,
+      "is_peak_slot": true,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 13,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 14,
+      "is_peak_slot": true,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 15,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 16,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 17,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 18,
+      "is_peak_slot": true,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 19,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 20,
+      "is_peak_slot": true,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 21,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 22,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 23,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    }
+  ],
+  "hourly_all": [
+    {
+      "hour_utc": 0,
+      "is_peak_slot": true,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 1,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 2,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 3,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 4,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 5,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 6,
+      "is_peak_slot": true,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 7,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 8,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 9,
+      "is_peak_slot": true,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 10,
+      "is_peak_slot": true,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 11,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 12,
+      "is_peak_slot": true,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 13,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 14,
+      "is_peak_slot": true,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 15,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 16,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 17,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 18,
+      "is_peak_slot": true,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 19,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 20,
+      "is_peak_slot": true,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 21,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 22,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    },
+    {
+      "hour_utc": 23,
+      "is_peak_slot": false,
+      "all": null,
+      "top": null,
+      "off": null
+    }
+  ],
+  "peak_comparison": [
+    {
+      "hour_utc": 0,
+      "top": null,
+      "off": null,
+      "diff_s": null,
+      "diff_pct": null
+    },
+    {
+      "hour_utc": 6,
+      "top": null,
+      "off": null,
+      "diff_s": null,
+      "diff_pct": null
+    },
+    {
+      "hour_utc": 9,
+      "top": null,
+      "off": null,
+      "diff_s": null,
+      "diff_pct": null
+    },
+    {
+      "hour_utc": 10,
+      "top": null,
+      "off": null,
+      "diff_s": null,
+      "diff_pct": null
+    },
+    {
+      "hour_utc": 12,
+      "top": null,
+      "off": null,
+      "diff_s": null,
+      "diff_pct": null
+    },
+    {
+      "hour_utc": 14,
+      "top": null,
+      "off": null,
+      "diff_s": null,
+      "diff_pct": null
+    },
+    {
+      "hour_utc": 18,
+      "top": null,
+      "off": null,
+      "diff_s": null,
+      "diff_pct": null
+    },
+    {
+      "hour_utc": 20,
+      "top": null,
+      "off": null,
+      "diff_s": null,
+      "diff_pct": null
+    }
+  ],
+  "recent": [],
+  "months": []
+}
