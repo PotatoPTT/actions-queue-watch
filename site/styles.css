@@ -346,7 +346,6 @@ p code, h2 code, th code {
   display: block;
   width: 100%;
   height: auto;
-  min-width: 720px;
 }
 
 .hm-label {

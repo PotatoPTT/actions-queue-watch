@@ -201,11 +201,21 @@
 
   function renderHeatmap() {
     const s = state.summary;
-    els.heatmapTitle.textContent = `${s.total_probes} scheduled probes across ${s.tracked_days} days`;
-
+    const dates = Object.keys(s.calendar || {}).sort();
     const now = new Date();
     const todayUtc = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-    const startRaw = new Date(todayUtc.getTime() - 364 * 86400000);
+
+    let endUtc = todayUtc;
+    let startRaw = new Date(todayUtc.getTime() - 27 * 86400000);
+    if (dates.length > 0) {
+      startRaw = new Date(`${dates[0]}T00:00:00Z`);
+      const latestDataUtc = new Date(`${dates[dates.length - 1]}T00:00:00Z`);
+      if (latestDataUtc > endUtc) endUtc = latestDataUtc;
+      els.heatmapTitle.textContent = `${s.total_probes} scheduled probes (${dates[0]} → ${dates[dates.length - 1]})`;
+    } else {
+      els.heatmapTitle.textContent = `${s.total_probes} scheduled probes across ${s.tracked_days} days`;
+    }
+
     const startSunday = new Date(startRaw.getTime() - startRaw.getUTCDay() * 86400000);
 
     const cell = 11;
@@ -214,7 +224,7 @@
     const leftPad = 32;
     const topPad = 20;
 
-    const totalDays = Math.floor((todayUtc - startSunday) / 86400000) + 1;
+    const totalDays = Math.floor((endUtc - startSunday) / 86400000) + 1;
     const numWeeks = Math.ceil(totalDays / 7);
     const width = leftPad + numWeeks * step - gap;
     const height = topPad + 7 * step + 4;
@@ -224,6 +234,7 @@
     const svg = document.createElementNS(svgNS, "svg");
     svg.setAttribute("class", "heatmap-svg");
     svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    svg.style.minWidth = `${Math.max(480, width)}px`;
 
     let lastMonth = -1;
     let lastLabelWeek = -3;
@@ -262,7 +273,7 @@
 
     for (let i = 0; i < totalDays; i++) {
       const d = new Date(startSunday.getTime() + i * 86400000);
-      if (d > todayUtc) break;
+      if (d > endUtc) break;
       const weekIdx = Math.floor(i / 7);
       const rowIdx = d.getUTCDay();
       const isoDate = d.toISOString().slice(0, 10);

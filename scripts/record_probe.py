@@ -250,11 +250,9 @@ def rebuild_aggregates(data_dir: Path, repo: str, now: datetime | None = None) -
         base["off_avg_s"] = round(sum(off) / len(off), 1) if off else None
         return base
 
-    cal_cutoff = (now_dt - timedelta(days=366)).strftime("%Y-%m-%d")
     calendar: dict[str, Any] = {}
     for day_key in sorted(by_day.keys()):
-        if day_key >= cal_cutoff:
-            calendar[day_key] = summarize_day(by_day[day_key])
+        calendar[day_key] = summarize_day(by_day[day_key])
 
     trend_cutoff = (now_dt - timedelta(days=90)).strftime("%Y-%m-%d")
     daily_trend = []
