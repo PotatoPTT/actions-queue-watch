@@ -39,7 +39,21 @@
     state.theme = theme;
     document.documentElement.setAttribute("data-theme", theme);
     els.themeLabel.textContent = theme === "dark" ? "Light" : "Dark";
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute("content", theme === "dark" ? "#0d1117" : "#ffffff");
+    }
     localStorage.setItem("aqw-theme", theme);
+  }
+
+  function updateLocalTzLabel() {
+    const offsetMin = -new Date().getTimezoneOffset();
+    const sign = offsetMin >= 0 ? "+" : "-";
+    const absMin = Math.abs(offsetMin);
+    const hh = Math.floor(absMin / 60);
+    const mm = absMin % 60;
+    const offsetStr = mm > 0 ? `${sign}${hh}:${String(mm).padStart(2, "0")}` : `${sign}${hh}`;
+    els.tzLocal.textContent = `Local (UTC${offsetStr})`;
   }
 
   function fmtDuration(seconds) {
@@ -99,16 +113,20 @@
     return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   }
 
+  function getDelayColor(seconds) {
+    if (seconds == null || Number.isNaN(seconds)) return getCssVar("--sev-0");
+    if (seconds < 900) return getCssVar("--sev-1");
+    if (seconds < 3600) return getCssVar("--sev-2");
+    if (seconds < 14400) return getCssVar("--sev-3");
+    if (seconds < 28800) return getCssVar("--sev-4");
+    return getCssVar("--sev-5");
+  }
+
   function getCellColor(dayData) {
     if (!dayData || dayData.count === 0) {
       return getCssVar("--sev-0");
     }
-    const avg = dayData.avg_s;
-    if (avg < 900) return getCssVar("--sev-1");
-    if (avg < 3600) return getCssVar("--sev-2");
-    if (avg < 14400) return getCssVar("--sev-3");
-    if (avg < 28800) return getCssVar("--sev-4");
-    return getCssVar("--sev-5");
+    return getDelayColor(dayData.avg_s);
   }
 
   function renderKpis() {
@@ -284,9 +302,11 @@
 
     els.heatmapRoot.innerHTML = "";
     els.heatmapRoot.appendChild(svg);
+    if (!state.selectedDay) {
+      els.heatmapRoot.scrollLeft = els.heatmapRoot.scrollWidth;
+    }
 
     const swatches = [
-      { color: getCssVar("--sev-0"), label: "No data" },
       { color: getCssVar("--sev-1"), label: "<15m" },
       { color: getCssVar("--sev-2"), label: "15m–1h" },
       { color: getCssVar("--sev-3"), label: "1h–4h" },
@@ -294,9 +314,11 @@
       { color: getCssVar("--sev-5"), label: ">8h" },
     ];
     els.heatmapLegend.innerHTML =
-      `<span>&lt;15m</span>` +
+      `<span class="legend-group"><span class="legend-swatch" style="background:${getCssVar("--sev-0")}" title="No data"></span><span>No data</span></span>` +
+      `<span class="legend-sep">·</span>` +
+      `<span class="legend-group"><span>&lt;15m</span>` +
       swatches.map((x) => `<span class="legend-swatch" style="background:${x.color}" title="${x.label}"></span>`).join("") +
-      `<span>&gt;8h</span>`;
+      `<span>&gt;8h</span></span>`;
   }
 
   async function openDayInspector(isoDate) {
@@ -335,7 +357,7 @@
             <td><span class="${tagClass}">${p.cron}</span></td>
             <td class="mono">${fmtTimestamp(p.scheduled_at)}</td>
             <td class="mono">${fmtTimestamp(p.created_at)}</td>
-            <td class="mono">${fmtDuration(p.delay_seconds)}</td>
+            <td class="mono"><span class="delay-pill"><span class="delay-dot" style="background:${getDelayColor(p.delay_seconds)}"></span>${fmtDuration(p.delay_seconds)}</span></td>
             <td class="mono">${fmtDuration(p.runner_wait_seconds)}</td>
             <td>${runCell}</td>
           </tr>
@@ -380,9 +402,9 @@
       ...buckets.map((b) => Math.max(b.top ? b.top.avg_s : 0, b.off ? b.off.avg_s : 0))
     );
 
-    const W = 620;
+    const W = 640;
     const H = 220;
-    const padL = 44;
+    const padL = 56;
     const padR = 12;
     const padT = 14;
     const padB = 28;
@@ -392,9 +414,8 @@
 
     const svgNS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("class", "hourly-svg");
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    svg.setAttribute("width", "100%");
-    svg.setAttribute("height", String(H));
 
     for (let i = 0; i <= 4; i++) {
       const val = (maxVal / 4) * i;
@@ -518,7 +539,7 @@
 
     const W = 1100;
     const H = 220;
-    const padL = 48;
+    const padL = 56;
     const padR = 16;
     const padT = 16;
     const padB = 28;
@@ -528,9 +549,28 @@
 
     const svgNS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("class", "trend-svg");
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    svg.setAttribute("width", "100%");
-    svg.setAttribute("height", String(H));
+
+    const defs = document.createElementNS(svgNS, "defs");
+    const grad = document.createElementNS(svgNS, "linearGradient");
+    grad.setAttribute("id", "avg-area-grad");
+    grad.setAttribute("x1", "0");
+    grad.setAttribute("y1", "0");
+    grad.setAttribute("x2", "0");
+    grad.setAttribute("y2", "1");
+    const stop1 = document.createElementNS(svgNS, "stop");
+    stop1.setAttribute("offset", "0%");
+    stop1.setAttribute("stop-color", getCssVar("--accent-blue"));
+    stop1.setAttribute("stop-opacity", "0.24");
+    const stop2 = document.createElementNS(svgNS, "stop");
+    stop2.setAttribute("offset", "100%");
+    stop2.setAttribute("stop-color", getCssVar("--accent-blue"));
+    stop2.setAttribute("stop-opacity", "0.0");
+    grad.appendChild(stop1);
+    grad.appendChild(stop2);
+    defs.appendChild(grad);
+    svg.appendChild(defs);
 
     for (let i = 0; i <= 4; i++) {
       const val = (maxVal / 4) * i;
@@ -564,11 +604,20 @@
         .map((p, i) => `${i === 0 ? "M" : "L"}${xAt(i).toFixed(1)},${yAt(p.avg_s).toFixed(1)}`)
         .join(" ");
 
+      const avgAreaPath =
+        `${avgPath} L${xAt(points.length - 1).toFixed(1)},${(padT + plotH).toFixed(1)} ` +
+        `L${xAt(0).toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+
+      const areaEl = document.createElementNS(svgNS, "path");
+      areaEl.setAttribute("d", avgAreaPath);
+      areaEl.setAttribute("fill", "url(#avg-area-grad)");
+      svg.appendChild(areaEl);
+
       const p95El = document.createElementNS(svgNS, "path");
       p95El.setAttribute("d", p95Path);
       p95El.setAttribute("fill", "none");
       p95El.setAttribute("stroke", getCssVar("--accent-orange"));
-      p95El.setAttribute("stroke-width", "2");
+      p95El.setAttribute("stroke-width", "1.75");
       svg.appendChild(p95El);
 
       const avgEl = document.createElementNS(svgNS, "path");
@@ -586,17 +635,24 @@
       const dot = document.createElementNS(svgNS, "circle");
       dot.setAttribute("cx", String(cx));
       dot.setAttribute("cy", String(cyAvg));
-      dot.setAttribute("r", "3.5");
+      dot.setAttribute("r", "2.5");
       dot.setAttribute("fill", getCssVar("--accent-blue"));
-      dot.addEventListener("mousemove", (ev) =>
+      svg.appendChild(dot);
+
+      const hit = document.createElementNS(svgNS, "circle");
+      hit.setAttribute("cx", String(cx));
+      hit.setAttribute("cy", String(cyAvg));
+      hit.setAttribute("r", "9");
+      hit.setAttribute("fill", "transparent");
+      hit.addEventListener("mousemove", (ev) =>
         showTooltip(
           ev,
           `<strong>${p.date}</strong> (${p.count} probes)<br/>` +
             `Avg: ${fmtDuration(p.avg_s)} · P95: ${fmtDuration(p.p95_s)} · Max: ${fmtDuration(p.max_s)}`
         )
       );
-      dot.addEventListener("mouseleave", hideTooltip);
-      svg.appendChild(dot);
+      hit.addEventListener("mouseleave", hideTooltip);
+      svg.appendChild(hit);
 
       if (idx % labelStep === 0 || idx === points.length - 1) {
         const lbl = document.createElementNS(svgNS, "text");
@@ -611,6 +667,7 @@
 
     els.trendChart.innerHTML = "";
     els.trendChart.appendChild(svg);
+    els.trendChart.scrollLeft = els.trendChart.scrollWidth;
   }
 
   function renderRecentTable() {
@@ -639,7 +696,7 @@
             <td><span class="${tagClass}">${p.cron}</span></td>
             <td class="mono">${fmtTimestamp(p.scheduled_at)}</td>
             <td class="mono">${fmtTimestamp(p.created_at)}</td>
-            <td class="mono">${fmtDuration(p.delay_seconds)}</td>
+            <td class="mono"><span class="delay-pill"><span class="delay-dot" style="background:${getDelayColor(p.delay_seconds)}"></span>${fmtDuration(p.delay_seconds)}</span></td>
             <td class="mono">${fmtDuration(p.runner_wait_seconds)}</td>
             <td>${runCell}</td>
           </tr>
@@ -715,10 +772,16 @@
       els.dayInspector.classList.add("hidden");
       renderHeatmap();
     });
+
+    window.addEventListener("scroll", hideTooltip, { passive: true });
+    document.addEventListener("touchstart", (ev) => {
+      if (!ev.target.closest("svg")) hideTooltip();
+    }, { passive: true });
   }
 
   async function init() {
     applyTheme(state.theme);
+    updateLocalTzLabel();
     wireEvents();
     try {
       const resp = await fetch("./data/summary.json", { cache: "no-store" });

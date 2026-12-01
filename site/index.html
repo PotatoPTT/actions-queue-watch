@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d1117" />
   <title>actions-queue-watch · GitHub Actions Cron Queue Monitor</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -105,9 +106,15 @@
             <h2 class="box-title">Delay by Hour of Day</h2>
             <p class="box-subtitle">Average scheduler delay across all 24 hours (<code>:00</code> vs peak <code>:23</code>)</p>
           </div>
-          <div class="btn-group" role="group" aria-label="Hourly window">
-            <button id="hourly-30d" class="btn-seg is-active" type="button">30d</button>
-            <button id="hourly-all" class="btn-seg" type="button">All time</button>
+          <div class="header-actions">
+            <div class="trend-legend">
+              <span class="legend-item"><i class="dot dot--top"></i>:00</span>
+              <span class="legend-item"><i class="dot dot--off"></i>:23</span>
+            </div>
+            <div class="btn-group" role="group" aria-label="Hourly window">
+              <button id="hourly-30d" class="btn-seg is-active" type="button">30d</button>
+              <button id="hourly-all" class="btn-seg" type="button">All time</button>
+            </div>
           </div>
         </div>
         <div id="hourly-chart" class="chart-box"></div>
