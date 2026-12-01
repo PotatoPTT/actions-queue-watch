@@ -135,6 +135,7 @@ def record_probe(
 
     entry = {
         "run_id": int(run_id),
+        "source": "probe",
         "cron": cron.strip(),
         "hour_utc": hour_utc,
         "minute_utc": minute_utc,
@@ -155,9 +156,19 @@ def record_probe(
         / f"{date_str}.json"
     )
     doc = load_json(daily_path, {"date": date_str, "probes": []})
-    existing = [p for p in doc.get("probes", []) if int(p.get("run_id", -1)) != int(run_id)]
+    existing = [
+        p
+        for p in doc.get("probes", [])
+        if p.get("run_id") is None or int(p["run_id"]) != int(run_id)
+    ]
     existing.append(entry)
-    existing.sort(key=lambda p: (p["scheduled_at"], p["created_at"], int(p["run_id"])))
+    existing.sort(
+        key=lambda p: (
+            p["scheduled_at"],
+            p["created_at"],
+            int(p["run_id"]) if p.get("run_id") is not None else -1,
+        )
+    )
     doc = {"date": date_str, "probes": existing}
     write_json(daily_path, doc)
     return entry
@@ -194,7 +205,13 @@ def rebuild_aggregates(data_dir: Path, repo: str, now: datetime | None = None) -
     """Rebuild data/monthly/YYYY-MM.json rollups and data/summary.json."""
     now_dt = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     all_probes = load_all_probes(data_dir)
-    all_probes.sort(key=lambda p: (p["created_at"], p["scheduled_at"], int(p["run_id"])))
+    all_probes.sort(
+        key=lambda p: (
+            p["created_at"],
+            p["scheduled_at"],
+            int(p["run_id"]) if p.get("run_id") is not None else -1,
+        )
+    )
 
     by_day: dict[str, list[dict[str, Any]]] = {}
     by_month: dict[str, dict[str, list[dict[str, Any]]]] = {}

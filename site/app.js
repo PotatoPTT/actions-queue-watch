@@ -326,6 +326,10 @@
     const rows = probes
       .map((p) => {
         const tagClass = p.kind === "off" ? "tag tag--off" : "tag";
+        const runCell =
+          p.run_id != null
+            ? `<a href="https://github.com/${repo}/actions/runs/${p.run_id}" target="_blank" rel="noreferrer">#${p.run_id}</a>`
+            : `<span class="tag">historical</span>`;
         return `
           <tr>
             <td><span class="${tagClass}">${p.cron}</span></td>
@@ -333,7 +337,7 @@
             <td class="mono">${fmtTimestamp(p.created_at)}</td>
             <td class="mono">${fmtDuration(p.delay_seconds)}</td>
             <td class="mono">${fmtDuration(p.runner_wait_seconds)}</td>
-            <td><a href="https://github.com/${repo}/actions/runs/${p.run_id}" target="_blank" rel="noreferrer">#${p.run_id}</a></td>
+            <td>${runCell}</td>
           </tr>
         `;
       })
@@ -626,6 +630,10 @@
     els.recentTableBody.innerHTML = filtered
       .map((p) => {
         const tagClass = p.kind === "off" ? "tag tag--off" : "tag";
+        const runCell =
+          p.run_id != null
+            ? `<a href="https://github.com/${repo}/actions/runs/${p.run_id}" target="_blank" rel="noreferrer">#${p.run_id}</a>`
+            : `<span class="tag">historical</span>`;
         return `
           <tr>
             <td><span class="${tagClass}">${p.cron}</span></td>
@@ -633,7 +641,7 @@
             <td class="mono">${fmtTimestamp(p.created_at)}</td>
             <td class="mono">${fmtDuration(p.delay_seconds)}</td>
             <td class="mono">${fmtDuration(p.runner_wait_seconds)}</td>
-            <td><a href="https://github.com/${repo}/actions/runs/${p.run_id}" target="_blank" rel="noreferrer">#${p.run_id}</a></td>
+            <td>${runCell}</td>
           </tr>
         `;
       })

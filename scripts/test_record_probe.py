@@ -78,6 +78,53 @@ class RecordProbeTests(unittest.TestCase):
             self.assertEqual(peak14["off"]["avg_s"], 7200.0)
             self.assertEqual(peak14["diff_s"], -9000.0)
 
+    def test_historical_null_run_id_coexistence(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir = Path(tmp) / "data"
+            daily_file = data_dir / "daily" / "2026" / "11" / "2026-11-30.json"
+            daily_file.parent.mkdir(parents=True, exist_ok=True)
+            daily_file.write_text(
+                json.dumps(
+                    {
+                        "date": "2026-11-30",
+                        "probes": [
+                            {
+                                "run_id": None,
+                                "source": "historical",
+                                "cron": "0 10 * * *",
+                                "hour_utc": 10,
+                                "minute_utc": 0,
+                                "kind": "top",
+                                "scheduled_at": "2026-11-30T10:00:00Z",
+                                "created_at": "2026-11-30T23:00:29Z",
+                                "started_at": "2026-11-30T23:00:35Z",
+                                "delay_seconds": 46829,
+                                "runner_wait_seconds": 6,
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            record_probe(
+                data_dir=data_dir,
+                cron="0 14 * * *",
+                created_at_str="2026-11-30T22:00:00Z",
+                started_at_str="2026-11-30T22:00:04Z",
+                run_id=2001,
+            )
+            summary = rebuild_aggregates(
+                data_dir=data_dir,
+                repo="PotatoPTT/actions-queue-watch",
+                now=datetime(2026, 12, 1, 20, 0, 0, tzinfo=timezone.utc),
+            )
+            self.assertEqual(summary["total_probes"], 2)
+            doc = json.loads(daily_file.read_text(encoding="utf-8"))
+            self.assertEqual(len(doc["probes"]), 2)
+            self.assertIsNone(doc["probes"][0]["run_id"])
+            self.assertEqual(doc["probes"][1]["run_id"], 2001)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,44 @@
+{
+  "date": "2026-07-17",
+  "probes": [
+    {
+      "run_id": null,
+      "source": "historical",
+      "cron": "0 10 * * *",
+      "hour_utc": 10,
+      "minute_utc": 0,
+      "kind": "top",
+      "scheduled_at": "2026-07-17T10:00:00Z",
+      "created_at": "2026-07-17T11:15:22Z",
+      "started_at": "2026-07-17T11:15:22Z",
+      "delay_seconds": 4522,
+      "runner_wait_seconds": 0
+    },
+    {
+      "run_id": null,
+      "source": "historical",
+      "cron": "0 14 * * *",
+      "hour_utc": 14,
+      "minute_utc": 0,
+      "kind": "top",
+      "scheduled_at": "2026-07-17T14:00:00Z",
+      "created_at": "2026-07-17T15:13:52Z",
+      "started_at": "2026-07-17T15:13:52Z",
+      "delay_seconds": 4432,
+      "runner_wait_seconds": 0
+    },
+    {
+      "run_id": null,
+      "source": "historical",
+      "cron": "0 20 * * *",
+      "hour_utc": 20,
+      "minute_utc": 0,
+      "kind": "top",
+      "scheduled_at": "2026-07-17T20:00:00Z",
+      "created_at": "2026-07-17T21:02:05Z",
+      "started_at": "2026-07-17T21:02:05Z",
+      "delay_seconds": 3725,
+      "runner_wait_seconds": 0
+    }
+  ]
+}

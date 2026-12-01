@@ -33,6 +33,10 @@ data/
 
 The dashboard (`site/`) loads `data/summary.json` on initial render and lazy-loads `data/daily/YYYY/MM/YYYY-MM-DD.json` only when you click a day cell in the calendar heatmap.
 
+## Historical Backfill
+
+Records from `2026-01-31` through `2026-11-30` (`"source": "historical"`, `"run_id": null`) are an anonymized backfill from real GitHub Actions scheduled runs at `10:00`, `14:00`, and `20:00` UTC. All 24 hourly and 8 off-minute probes from `2026-12-01` onward are recorded live by this repository.
+
 ## Local Development & Tests
 
 Requires Python 3.10+ (standard library only, no external dependencies):

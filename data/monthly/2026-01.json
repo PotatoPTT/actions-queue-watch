@@ -1,0 +1,17 @@
+{
+  "month": "2026-01",
+  "days": {
+    "2026-01-31": {
+      "count": 3,
+      "avg_s": 1521.7,
+      "median_s": 1541.0,
+      "p95_s": 1975.7,
+      "min_s": 1000,
+      "max_s": 2024,
+      "top_count": 3,
+      "top_avg_s": 1521.7,
+      "off_count": 0,
+      "off_avg_s": null
+    }
+  }
+}
