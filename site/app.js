@@ -306,9 +306,9 @@
         { color: getCssVar("--sev-5"), label: ">8h" },
       ];
       els.heatmapLegend.innerHTML =
-        `<span>Less</span>` +
+        `<span>&lt;15m</span>` +
         swatches.map((x) => `<span class="legend-swatch" style="background:${x.color}" title="${x.label}"></span>`).join("") +
-        `<span>More</span>`;
+        `<span>&gt;8h</span>`;
     } else {
       const swatches = ["--gh-0", "--gh-1", "--gh-2", "--gh-3", "--gh-4"].map((v) => getCssVar(v));
       els.heatmapLegend.innerHTML =
