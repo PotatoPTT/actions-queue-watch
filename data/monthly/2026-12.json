@@ -2,14 +2,14 @@
   "month": "2026-12",
   "days": {
     "2026-12-02": {
-      "count": 6,
-      "avg_s": 78494.0,
-      "median_s": 76903.5,
-      "p95_s": 83799.5,
+      "count": 7,
+      "avg_s": 79422.6,
+      "median_s": 77182.0,
+      "p95_s": 84753.4,
       "min_s": 74160,
-      "max_s": 84192,
-      "top_count": 5,
-      "top_avg_s": 78867.8,
+      "max_s": 84994,
+      "top_count": 6,
+      "top_avg_s": 79888.8,
       "off_count": 1,
       "off_avg_s": 76625.0
     }
