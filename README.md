@@ -16,9 +16,9 @@ GitHub Actions `schedule` triggers are best-effort and share a global scheduler 
 Configured in [`.github/workflows/probe.yml`](.github/workflows/probe.yml):
 
 - **All 24 top-of-hour UTC slots:** `0 0 * * *` through `0 23 * * *`
-- **8 peak-hour off-minute slots (`:23`):** `23 0 * * *`, `23 6 * * *`, `23 9 * * *`, `23 10 * * *`, `23 12 * * *`, `23 14 * * *`, `23 18 * * *`, `23 20 * * *`
+- **8 pre-peak slots (`:59`, 1 minute before peak `:00` hours):** `59 23 * * *`, `59 5 * * *`, `59 8 * * *`, `59 9 * * *`, `59 11 * * *`, `59 13 * * *`, `59 17 * * *`, `59 19 * * *`
 
-The off-minute probes let the dashboard compare `:00` vs `:23` head-to-head during high-traffic UTC hours.
+The pre-peak probes let the dashboard compare `:59` vs the immediately following `:00` slot head-to-head on paired live runs (for example `09:59` vs `10:00` UTC, and `23:59` vs `00:00` UTC). Early `:23` probes collected on Dec 2–4, 2026 remain preserved in the raw daily files.
 
 ## Split Data Layout
 

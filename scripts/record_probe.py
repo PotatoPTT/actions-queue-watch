@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 
 PEAK_HOURS_UTC = [0, 6, 9, 10, 12, 14, 18, 20]
-OFF_MINUTE = 23
+OFF_MINUTE = 59
 
 
 def parse_iso_utc(value: str) -> datetime:
@@ -282,10 +282,12 @@ def rebuild_aggregates(data_dir: Path, repo: str, now: datetime | None = None) -
                 for p in subset
                 if int(p["hour_utc"]) == h and p.get("kind") == "top"
             ]
+            # Pair each :59 pre-peak probe with the :00 hour immediately following it
             h_off = [
                 int(p["delay_seconds"])
                 for p in subset
-                if int(p["hour_utc"]) == h and p.get("kind") == "off"
+                if int(p.get("minute_utc", -1)) == OFF_MINUTE
+                and (int(p["hour_utc"]) + 1) % 24 == h
             ]
             rows.append(
                 {
@@ -301,11 +303,42 @@ def rebuild_aggregates(data_dir: Path, repo: str, now: datetime | None = None) -
     hourly_30d = build_hourly(probes_30d)
     hourly_all = build_hourly(all_probes)
 
+    def build_paired_peaks(subset: list[dict[str, Any]]) -> dict[int, tuple[list[int], list[int]]]:
+        """Collect paired live (:59 vs next-minute :00) delays on the exact same slot timestamp."""
+        live = [p for p in subset if p.get("source") != "historical"]
+        top_by_target: dict[str, list[int]] = {}
+        off_by_target: dict[str, list[int]] = {}
+        for p in live:
+            minute = int(p.get("minute_utc", -1))
+            sched_dt = parse_iso_utc(p["scheduled_at"])
+            if minute == 0:
+                key = format_iso_utc(sched_dt)
+                top_by_target.setdefault(key, []).append(int(p["delay_seconds"]))
+            elif minute == OFF_MINUTE:
+                key = format_iso_utc(sched_dt + timedelta(minutes=1))
+                off_by_target.setdefault(key, []).append(int(p["delay_seconds"]))
+
+        paired: dict[int, tuple[list[int], list[int]]] = {h: ([], []) for h in PEAK_HOURS_UTC}
+        for target_iso in sorted(set(top_by_target.keys()) & set(off_by_target.keys())):
+            target_h = parse_iso_utc(target_iso).hour
+            if target_h not in paired:
+                continue
+            top_avg = int(round(sum(top_by_target[target_iso]) / len(top_by_target[target_iso])))
+            off_avg = int(round(sum(off_by_target[target_iso]) / len(off_by_target[target_iso])))
+            paired[target_h][0].append(top_avg)
+            paired[target_h][1].append(off_avg)
+        return paired
+
+    paired_30d = build_paired_peaks(probes_30d)
+    paired_all = build_paired_peaks(all_probes)
+
     peak_comparison = []
     for h in PEAK_HOURS_UTC:
-        bucket = hourly_30d[h] if (hourly_30d[h]["top"] or hourly_30d[h]["off"]) else hourly_all[h]
-        top_s = bucket["top"]
-        off_s = bucket["off"]
+        top_delays, off_delays = paired_30d[h]
+        if not top_delays:
+            top_delays, off_delays = paired_all[h]
+        top_s = compute_stats(top_delays)
+        off_s = compute_stats(off_delays)
         diff_s = None
         diff_pct = None
         if top_s and off_s:
@@ -315,6 +348,9 @@ def rebuild_aggregates(data_dir: Path, repo: str, now: datetime | None = None) -
         peak_comparison.append(
             {
                 "hour_utc": h,
+                "off_hour_utc": (h - 1) % 24,
+                "off_minute": OFF_MINUTE,
+                "paired_days": len(top_delays),
                 "top": top_s,
                 "off": off_s,
                 "diff_s": diff_s,

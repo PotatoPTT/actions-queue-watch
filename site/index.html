@@ -40,7 +40,7 @@
       <div class="banner-icon">⏳</div>
       <div>
         <strong>Waiting for first scheduled probe</strong>
-        <p>The workflow is armed for all 24 UTC top-of-hour slots (<code>:00</code>) plus 8 global peak off-minute slots (<code>:23</code>). Charts and the calendar heatmap will populate automatically as GitHub Actions dispatches the first scheduled runs.</p>
+        <p>The workflow is armed for all 24 UTC top-of-hour slots (<code>:00</code>) plus 8 pre-peak slots (<code>:59</code>, 1 minute before peak hours). Charts and the calendar heatmap will populate automatically as GitHub Actions dispatches the first scheduled runs.</p>
       </div>
     </section>
 
@@ -61,9 +61,9 @@
         <div id="kpi-30d-sub" class="kpi-sub">Max: —</div>
       </article>
       <article class="kpi-card">
-        <div class="kpi-label">Peak :00 vs :23 Delta</div>
+        <div class="kpi-label">Peak :59 vs :00 Delta</div>
         <div id="kpi-delta-val" class="kpi-value mono">—</div>
-        <div id="kpi-delta-sub" class="kpi-sub">Comparing 8 peak UTC hours</div>
+        <div id="kpi-delta-sub" class="kpi-sub">Paired live races (8 peak hours)</div>
       </article>
       <article class="kpi-card">
         <div class="kpi-label">Tracked Coverage</div>
@@ -104,12 +104,12 @@
         <div class="box-header">
           <div>
             <h2 class="box-title">Delay by Hour of Day</h2>
-            <p class="box-subtitle">Average scheduler delay across all 24 hours (<code>:00</code> vs peak <code>:23</code>)</p>
+            <p class="box-subtitle">Average scheduler delay across all 24 hours (<code>:00</code> vs pre-peak <code>:59</code>)</p>
           </div>
           <div class="header-actions">
             <div class="trend-legend">
               <span class="legend-item"><i class="dot dot--top"></i>:00</span>
-              <span class="legend-item"><i class="dot dot--off"></i>:23</span>
+              <span class="legend-item"><i class="dot dot--off"></i>:59 (-1m)</span>
             </div>
             <div class="btn-group" role="group" aria-label="Hourly window">
               <button id="hourly-30d" class="btn-seg is-active" type="button">30d</button>
@@ -123,17 +123,17 @@
       <article class="box">
         <div class="box-header">
           <div>
-            <h2 class="box-title">Peak Hours: <code>:00</code> vs <code>:23</code></h2>
-            <p class="box-subtitle">Does scheduling off the top of the hour reduce queue lag?</p>
+            <h2 class="box-title">Peak Hours: <code>:59</code> vs <code>:00</code></h2>
+            <p class="box-subtitle">Paired live races — does firing 1 minute before <code>:00</code> beat the queue?</p>
           </div>
         </div>
         <div class="table-wrap">
           <table class="gh-table">
             <thead>
               <tr>
-                <th>Hour</th>
+                <th>Pair</th>
                 <th><code>:00</code> Avg</th>
-                <th><code>:23</code> Avg</th>
+                <th><code>:59</code> Avg</th>
                 <th>Delta</th>
               </tr>
             </thead>
@@ -166,7 +166,7 @@
         <div class="btn-group" role="group" aria-label="Probe filter">
           <button id="filter-all" class="btn-seg is-active" type="button">All</button>
           <button id="filter-top" class="btn-seg" type="button">:00</button>
-          <button id="filter-off" class="btn-seg" type="button">:23</button>
+          <button id="filter-off" class="btn-seg" type="button">Off-min</button>
         </div>
       </div>
       <div class="table-wrap">

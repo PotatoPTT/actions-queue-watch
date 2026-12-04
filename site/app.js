@@ -181,17 +181,22 @@
 
     const withBoth = (s.peak_comparison || []).filter((p) => p.top && p.off && p.top.avg_s > 0);
     if (withBoth.length > 0) {
-      const topMean = withBoth.reduce((acc, p) => acc + p.top.avg_s, 0) / withBoth.length;
-      const offMean = withBoth.reduce((acc, p) => acc + p.off.avg_s, 0) / withBoth.length;
+      const totalPairs = withBoth.reduce((acc, p) => acc + (p.paired_days || p.top.count || 1), 0);
+      const topMean =
+        withBoth.reduce((acc, p) => acc + p.top.avg_s * (p.paired_days || p.top.count || 1), 0) /
+        totalPairs;
+      const offMean =
+        withBoth.reduce((acc, p) => acc + p.off.avg_s * (p.paired_days || p.off.count || 1), 0) /
+        totalPairs;
       const diff = offMean - topMean;
       const pct = ((diff / topMean) * 100).toFixed(1);
       const sign = diff > 0 ? "+" : "";
       document.getElementById("kpi-delta-val").textContent = `${sign}${pct}%`;
       document.getElementById("kpi-delta-sub").textContent =
-        `:00 ${fmtDuration(topMean)} vs :23 ${fmtDuration(offMean)}`;
+        `:59 ${fmtDuration(offMean)} vs :00 ${fmtDuration(topMean)} · ${totalPairs} pairs`;
     } else {
       document.getElementById("kpi-delta-val").textContent = "—";
-      document.getElementById("kpi-delta-sub").textContent = "Need :00 and :23 samples";
+      document.getElementById("kpi-delta-sub").textContent = "Awaiting paired :59 / :00 runs";
     }
 
     document.getElementById("kpi-cov-val").textContent = `${s.total_probes} probes`;
@@ -477,6 +482,8 @@
 
       if (b.off) {
         const h = Math.max(2, (b.off.avg_s / maxVal) * plotH);
+        const offDisplayHour = (b.displayHour + 23) % 24;
+        const tzLabel = state.tz === "utc" ? "UTC" : "Local";
         const rect = document.createElementNS(svgNS, "rect");
         rect.setAttribute("x", String(x0 + groupW * 0.52));
         rect.setAttribute("y", String(padT + plotH - h));
@@ -487,7 +494,7 @@
         rect.addEventListener("mousemove", (ev) =>
           showTooltip(
             ev,
-            `<strong>${String(b.displayHour).padStart(2, "0")}:23 ${state.tz === "utc" ? "UTC" : "Local"}</strong><br/>` +
+            `<strong>${String(offDisplayHour).padStart(2, "0")}:59 ${tzLabel}</strong> (1m before ${String(b.displayHour).padStart(2, "0")}:00)<br/>` +
               `Avg: ${fmtDuration(b.off.avg_s)} · Med: ${fmtDuration(b.off.median_s)}<br/>` +
               `P95: ${fmtDuration(b.off.p95_s)} · ${b.off.count} runs`
           )
@@ -518,8 +525,9 @@
 
     els.peakTableBody.innerHTML = rows
       .map((p) => {
-        const displayH = ((p.hour_utc + offsetHours) % 24 + 24) % 24;
-        const hStr = `${String(displayH).padStart(2, "0")}:xx ${tzLabel}`;
+        const displayTop = ((p.hour_utc + offsetHours) % 24 + 24) % 24;
+        const displayOff = (displayTop + 23) % 24;
+        const hStr = `${String(displayOff).padStart(2, "0")}:59 → ${String(displayTop).padStart(2, "0")}:00 ${tzLabel}`;
         const topStr = p.top ? `${fmtDuration(p.top.avg_s)} (${p.top.count})` : "—";
         const offStr = p.off ? `${fmtDuration(p.off.avg_s)} (${p.off.count})` : "—";
         let deltaStr = "—";

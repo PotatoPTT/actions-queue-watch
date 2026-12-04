@@ -27,15 +27,15 @@ on:
     - cron: '0 21 * * *'
     - cron: '0 22 * * *'
     - cron: '0 23 * * *'
-    # 8 off-minute (:23) probes at known global peak UTC hours
-    - cron: '23 0 * * *'
-    - cron: '23 6 * * *'
-    - cron: '23 9 * * *'
-    - cron: '23 10 * * *'
-    - cron: '23 12 * * *'
-    - cron: '23 14 * * *'
-    - cron: '23 18 * * *'
-    - cron: '23 20 * * *'
+    # 8 pre-peak (:59) probes scheduled 1 minute before global peak :00 UTC hours
+    - cron: '59 23 * * *'
+    - cron: '59 5 * * *'
+    - cron: '59 8 * * *'
+    - cron: '59 9 * * *'
+    - cron: '59 11 * * *'
+    - cron: '59 13 * * *'
+    - cron: '59 17 * * *'
+    - cron: '59 19 * * *'
   workflow_dispatch:
 
 permissions:
