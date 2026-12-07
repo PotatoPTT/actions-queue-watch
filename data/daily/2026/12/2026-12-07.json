@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-07",
+  "probes": [
+    {
+      "run_id": 47766954979,
+      "source": "probe",
+      "cron": "0 0 * * *",
+      "hour_utc": 0,
+      "minute_utc": 0,
+      "kind": "top",
+      "scheduled_at": "2026-12-07T00:00:00Z",
+      "created_at": "2026-12-07T06:50:18Z",
+      "started_at": "2026-12-07T06:50:23Z",
+      "delay_seconds": 24618,
+      "runner_wait_seconds": 5
+    }
+  ]
+}
