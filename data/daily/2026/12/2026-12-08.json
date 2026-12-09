@@ -325,6 +325,19 @@
       "started_at": "2026-12-09T03:07:21Z",
       "delay_seconds": 32838,
       "runner_wait_seconds": 3
+    },
+    {
+      "run_id": 48225375595,
+      "source": "probe",
+      "cron": "0 19 * * *",
+      "hour_utc": 19,
+      "minute_utc": 0,
+      "kind": "top",
+      "scheduled_at": "2026-12-08T19:00:00Z",
+      "created_at": "2026-12-09T04:02:11Z",
+      "started_at": "2026-12-09T04:02:16Z",
+      "delay_seconds": 32531,
+      "runner_wait_seconds": 5
     }
   ]
 }
