@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "repo": "PotatoPTT/actions-queue-watch",
-  "updated_at": "2026-12-10T02:22:16Z",
-  "total_probes": 1122,
+  "updated_at": "2026-12-10T03:59:11Z",
+  "total_probes": 1123,
   "tracked_days": 312,
   "peak_hours_utc": [
     0,
@@ -16,57 +16,57 @@
   ],
   "off_minute": 59,
   "latest": {
-    "run_id": 48455891698,
+    "run_id": 48468471083,
     "source": "probe",
-    "cron": "0 12 * * *",
-    "hour_utc": 12,
+    "cron": "0 13 * * *",
+    "hour_utc": 13,
     "minute_utc": 0,
     "kind": "top",
-    "scheduled_at": "2026-12-09T12:00:00Z",
-    "created_at": "2026-12-10T02:22:08Z",
-    "started_at": "2026-12-10T02:22:13Z",
-    "delay_seconds": 51728,
+    "scheduled_at": "2026-12-09T13:00:00Z",
+    "created_at": "2026-12-10T03:59:01Z",
+    "started_at": "2026-12-10T03:59:06Z",
+    "delay_seconds": 53941,
     "runner_wait_seconds": 5
   },
   "windows": {
     "24h": {
-      "count": 26,
-      "avg_s": 43195.6,
-      "median_s": 48388.0,
-      "p95_s": 54023.2,
+      "count": 25,
+      "avg_s": 44464.6,
+      "median_s": 49288.0,
+      "p95_s": 54118.6,
       "min_s": 29710,
       "max_s": 55122,
-      "top_avg_s": 43172.3,
-      "off_avg_s": 43258.9
+      "top_avg_s": 44283.0,
+      "off_avg_s": 45039.5
     },
     "7d": {
       "count": 205,
-      "avg_s": 31110.9,
+      "avg_s": 30963.4,
       "median_s": 31129.0,
       "p95_s": 51999.4,
       "min_s": 145,
       "max_s": 86022,
-      "top_avg_s": 31482.1,
+      "top_avg_s": 31289.4,
       "off_avg_s": 29896.9
     },
     "30d": {
       "count": 274,
-      "avg_s": 31051.0,
-      "median_s": 30359.0,
-      "p95_s": 52990.1,
+      "avg_s": 31160.9,
+      "median_s": 30535.0,
+      "p95_s": 53352.4,
       "min_s": 145,
       "max_s": 86022,
-      "top_avg_s": 31094.7,
+      "top_avg_s": 31228.5,
       "off_avg_s": 30850.5
     },
     "all": {
-      "count": 1122,
-      "avg_s": 13460.6,
-      "median_s": 7927.0,
-      "p95_s": 42260.4,
+      "count": 1123,
+      "avg_s": 13496.6,
+      "median_s": 7949.0,
+      "p95_s": 42437.0,
       "min_s": 145,
       "max_s": 86022,
-      "top_avg_s": 12666.5,
+      "top_avg_s": 12704.9,
       "off_avg_s": 30850.5
     }
   },
@@ -3804,14 +3804,14 @@
       "off_avg_s": 37529.4
     },
     "2026-12-09": {
-      "count": 17,
-      "avg_s": 49476.8,
-      "median_s": 51038.0,
-      "p95_s": 54354.8,
+      "count": 18,
+      "avg_s": 49724.8,
+      "median_s": 51383.0,
+      "p95_s": 54306.8,
       "min_s": 36677,
       "max_s": 55122,
-      "top_count": 13,
-      "top_avg_s": 48754.5,
+      "top_count": 14,
+      "top_avg_s": 49124.9,
       "off_count": 4,
       "off_avg_s": 51824.2
     }
@@ -4523,10 +4523,10 @@
     },
     {
       "date": "2026-12-09",
-      "count": 17,
-      "avg_s": 49476.8,
-      "median_s": 51038.0,
-      "p95_s": 54354.8,
+      "count": 18,
+      "avg_s": 49724.8,
+      "median_s": 51383.0,
+      "p95_s": 54306.8,
       "max_s": 55122
     }
   ],
@@ -4843,20 +4843,20 @@
       "hour_utc": 13,
       "is_peak_slot": false,
       "all": {
-        "count": 10,
-        "avg_s": 32774.7,
-        "median_s": 29858.0,
-        "p95_s": 48833.6,
+        "count": 11,
+        "avg_s": 34698.9,
+        "median_s": 30238.0,
+        "p95_s": 51862.5,
         "min_s": 9772,
-        "max_s": 49784
+        "max_s": 53941
       },
       "top": {
-        "count": 6,
-        "avg_s": 31327.5,
-        "median_s": 29858.0,
-        "p95_s": 47193.0,
+        "count": 7,
+        "avg_s": 34558.0,
+        "median_s": 30238.0,
+        "p95_s": 52693.9,
         "min_s": 9772,
-        "max_s": 49784
+        "max_s": 53941
       },
       "off": null
     },
@@ -5004,18 +5004,18 @@
       "hour_utc": 20,
       "is_peak_slot": true,
       "all": {
-        "count": 29,
-        "avg_s": 21193.1,
-        "median_s": 20893.0,
-        "p95_s": 35464.2,
+        "count": 28,
+        "avg_s": 21098.5,
+        "median_s": 20744.5,
+        "p95_s": 35816.5,
         "min_s": 768,
         "max_s": 47950
       },
       "top": {
-        "count": 28,
-        "avg_s": 21922.5,
-        "median_s": 20980.0,
-        "p95_s": 35816.5,
+        "count": 27,
+        "avg_s": 21851.5,
+        "median_s": 20893.0,
+        "p95_s": 36168.9,
         "min_s": 1459,
         "max_s": 47950
       },
@@ -5405,20 +5405,20 @@
       "hour_utc": 13,
       "is_peak_slot": false,
       "all": {
-        "count": 10,
-        "avg_s": 32774.7,
-        "median_s": 29858.0,
-        "p95_s": 48833.6,
+        "count": 11,
+        "avg_s": 34698.9,
+        "median_s": 30238.0,
+        "p95_s": 51862.5,
         "min_s": 9772,
-        "max_s": 49784
+        "max_s": 53941
       },
       "top": {
-        "count": 6,
-        "avg_s": 31327.5,
-        "median_s": 29858.0,
-        "p95_s": 47193.0,
+        "count": 7,
+        "avg_s": 34558.0,
+        "median_s": 30238.0,
+        "p95_s": 52693.9,
         "min_s": 9772,
-        "max_s": 49784
+        "max_s": 53941
       },
       "off": null
     },
@@ -5849,6 +5849,19 @@
     }
   ],
   "recent": [
+    {
+      "run_id": 48468471083,
+      "source": "probe",
+      "cron": "0 13 * * *",
+      "hour_utc": 13,
+      "minute_utc": 0,
+      "kind": "top",
+      "scheduled_at": "2026-12-09T13:00:00Z",
+      "created_at": "2026-12-10T03:59:01Z",
+      "started_at": "2026-12-10T03:59:06Z",
+      "delay_seconds": 53941,
+      "runner_wait_seconds": 5
+    },
     {
       "run_id": 48455891698,
       "source": "probe",
@@ -6615,19 +6628,6 @@
       "started_at": "2026-12-08T05:32:16Z",
       "delay_seconds": 45133,
       "runner_wait_seconds": 3
-    },
-    {
-      "run_id": 47989272826,
-      "source": "probe",
-      "cron": "0 16 * * *",
-      "hour_utc": 16,
-      "minute_utc": 0,
-      "kind": "top",
-      "scheduled_at": "2026-12-07T16:00:00Z",
-      "created_at": "2026-12-08T04:47:46Z",
-      "started_at": "2026-12-08T04:47:51Z",
-      "delay_seconds": 46066,
-      "runner_wait_seconds": 5
     }
   ],
   "months": [
