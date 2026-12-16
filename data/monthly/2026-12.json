@@ -158,14 +158,14 @@
       "off_avg_s": 71894.0
     },
     "2026-12-15": {
-      "count": 6,
-      "avg_s": 69842.3,
-      "median_s": 69858.0,
-      "p95_s": 71891.0,
+      "count": 7,
+      "avg_s": 70057.3,
+      "median_s": 71347.0,
+      "p95_s": 71879.2,
       "min_s": 67693,
       "max_s": 71950,
-      "top_count": 6,
-      "top_avg_s": 69842.3,
+      "top_count": 7,
+      "top_avg_s": 70057.3,
       "off_count": 0,
       "off_avg_s": null
     }
