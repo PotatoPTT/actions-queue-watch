@@ -301,6 +301,19 @@
       "runner_wait_seconds": 8
     },
     {
+      "run_id": 50391627298,
+      "source": "probe",
+      "cron": "59 17 * * *",
+      "hour_utc": 17,
+      "minute_utc": 59,
+      "kind": "off",
+      "scheduled_at": "2026-12-18T17:59:00Z",
+      "created_at": "2026-12-18T21:25:31Z",
+      "started_at": "2026-12-18T21:25:39Z",
+      "delay_seconds": 12391,
+      "runner_wait_seconds": 8
+    },
+    {
       "run_id": 50392148821,
       "source": "probe",
       "cron": "0 18 * * *",
