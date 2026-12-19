@@ -204,6 +204,18 @@
       "top_avg_s": 17690.6,
       "off_count": 8,
       "off_avg_s": 17366.0
+    },
+    "2026-12-19": {
+      "count": 1,
+      "avg_s": 15542.0,
+      "median_s": 15542.0,
+      "p95_s": 15542.0,
+      "min_s": 15542,
+      "max_s": 15542,
+      "top_count": 1,
+      "top_avg_s": 15542.0,
+      "off_count": 0,
+      "off_avg_s": null
     }
   }
 }
