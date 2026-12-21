@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "repo": "PotatoPTT/actions-queue-watch",
-  "updated_at": "2026-12-21T03:35:28Z",
-  "total_probes": 1489,
-  "tracked_days": 323,
+  "updated_at": "2026-12-21T04:32:05Z",
+  "total_probes": 1490,
+  "tracked_days": 324,
   "peak_hours_utc": [
     0,
     6,
@@ -16,57 +16,57 @@
   ],
   "off_minute": 59,
   "latest": {
-    "run_id": 50722188507,
+    "run_id": 50728732766,
     "source": "probe",
-    "cron": "59 23 * * *",
-    "hour_utc": 23,
-    "minute_utc": 59,
-    "kind": "off",
-    "scheduled_at": "2026-12-20T23:59:00Z",
-    "created_at": "2026-12-21T03:35:18Z",
-    "started_at": "2026-12-21T03:35:26Z",
-    "delay_seconds": 12978,
-    "runner_wait_seconds": 8
+    "cron": "0 0 * * *",
+    "hour_utc": 0,
+    "minute_utc": 0,
+    "kind": "top",
+    "scheduled_at": "2026-12-21T00:00:00Z",
+    "created_at": "2026-12-21T04:31:54Z",
+    "started_at": "2026-12-21T04:32:03Z",
+    "delay_seconds": 16314,
+    "runner_wait_seconds": 9
   },
   "windows": {
     "24h": {
       "count": 32,
-      "avg_s": 16212.1,
+      "avg_s": 16273.0,
       "median_s": 16758.0,
       "p95_s": 21972.7,
       "min_s": 9512,
       "max_s": 22537,
-      "top_avg_s": 16305.9,
+      "top_avg_s": 16387.1,
       "off_avg_s": 15930.8
     },
     "7d": {
       "count": 239,
-      "avg_s": 33380.1,
-      "median_s": 22306.0,
+      "avg_s": 33219.5,
+      "median_s": 22222.0,
       "p95_s": 73794.7,
       "min_s": 8970,
       "max_s": 77935,
-      "top_avg_s": 33446.8,
+      "top_avg_s": 33232.4,
       "off_avg_s": 33181.1
     },
     "30d": {
-      "count": 607,
-      "avg_s": 37163.3,
-      "median_s": 35056.0,
-      "p95_s": 71087.9,
+      "count": 608,
+      "avg_s": 37129.0,
+      "median_s": 34938.5,
+      "p95_s": 71056.0,
       "min_s": 145,
       "max_s": 86022,
-      "top_avg_s": 37159.0,
+      "top_avg_s": 37114.4,
       "off_avg_s": 37177.4
     },
     "all": {
-      "count": 1489,
-      "avg_s": 20136.9,
+      "count": 1490,
+      "avg_s": 20134.3,
       "median_s": 13068.0,
-      "p95_s": 61053.0,
+      "p95_s": 61049.0,
       "min_s": 145,
       "max_s": 86022,
-      "top_avg_s": 18354.5,
+      "top_avg_s": 18353.0,
       "off_avg_s": 37177.4
     }
   },
@@ -3946,6 +3946,18 @@
       "top_avg_s": 16305.9,
       "off_count": 8,
       "off_avg_s": 15930.8
+    },
+    "2026-12-21": {
+      "count": 1,
+      "avg_s": 16314.0,
+      "median_s": 16314.0,
+      "p95_s": 16314.0,
+      "min_s": 16314,
+      "max_s": 16314,
+      "top_count": 1,
+      "top_avg_s": 16314.0,
+      "off_count": 0,
+      "off_avg_s": null
     }
   },
   "daily_trend": [
@@ -4660,6 +4672,14 @@
       "median_s": 16758.0,
       "p95_s": 21972.7,
       "max_s": 22537
+    },
+    {
+      "date": "2026-12-21",
+      "count": 1,
+      "avg_s": 16314.0,
+      "median_s": 16314.0,
+      "p95_s": 16314.0,
+      "max_s": 16314
     }
   ],
   "hourly_30d": [
@@ -4667,18 +4687,18 @@
       "hour_utc": 0,
       "is_peak_slot": true,
       "all": {
-        "count": 21,
-        "avg_s": 33889.9,
-        "median_s": 36642.0,
-        "p95_s": 74160.0,
+        "count": 22,
+        "avg_s": 33091.0,
+        "median_s": 30630.0,
+        "p95_s": 73836.6,
         "min_s": 724,
         "max_s": 76625
       },
       "top": {
-        "count": 19,
-        "avg_s": 33275.4,
-        "median_s": 36642.0,
-        "p95_s": 68339.7,
+        "count": 20,
+        "avg_s": 32427.3,
+        "median_s": 30630.0,
+        "p95_s": 68016.4,
         "min_s": 724,
         "max_s": 74160
       },
@@ -5229,18 +5249,18 @@
       "hour_utc": 0,
       "is_peak_slot": true,
       "all": {
-        "count": 21,
-        "avg_s": 33889.9,
-        "median_s": 36642.0,
-        "p95_s": 74160.0,
+        "count": 22,
+        "avg_s": 33091.0,
+        "median_s": 30630.0,
+        "p95_s": 73836.6,
         "min_s": 724,
         "max_s": 76625
       },
       "top": {
-        "count": 19,
-        "avg_s": 33275.4,
-        "median_s": 36642.0,
-        "p95_s": 68339.7,
+        "count": 20,
+        "avg_s": 32427.3,
+        "median_s": 30630.0,
+        "p95_s": 68016.4,
         "min_s": 724,
         "max_s": 74160
       },
@@ -5791,25 +5811,25 @@
       "hour_utc": 0,
       "off_hour_utc": 23,
       "off_minute": 59,
-      "paired_days": 16,
+      "paired_days": 17,
       "top": {
-        "count": 16,
-        "avg_s": 34782.6,
-        "median_s": 36659.5,
-        "p95_s": 54822.2,
+        "count": 17,
+        "avg_s": 33696.2,
+        "median_s": 36642.0,
+        "p95_s": 53964.2,
         "min_s": 14364,
         "max_s": 67693
       },
       "off": {
-        "count": 16,
-        "avg_s": 31685.9,
-        "median_s": 33186.0,
-        "p95_s": 52141.8,
+        "count": 17,
+        "avg_s": 30585.5,
+        "median_s": 32474.0,
+        "p95_s": 51311.6,
         "min_s": 11615,
         "max_s": 64594
       },
-      "diff_s": -3096.7,
-      "diff_pct": -8.9
+      "diff_s": -3110.7,
+      "diff_pct": -9.2
     },
     {
       "hour_utc": 6,
@@ -5981,6 +6001,19 @@
     }
   ],
   "recent": [
+    {
+      "run_id": 50728732766,
+      "source": "probe",
+      "cron": "0 0 * * *",
+      "hour_utc": 0,
+      "minute_utc": 0,
+      "kind": "top",
+      "scheduled_at": "2026-12-21T00:00:00Z",
+      "created_at": "2026-12-21T04:31:54Z",
+      "started_at": "2026-12-21T04:32:03Z",
+      "delay_seconds": 16314,
+      "runner_wait_seconds": 9
+    },
     {
       "run_id": 50722188507,
       "source": "probe",
@@ -6747,19 +6780,6 @@
       "started_at": "2026-12-19T10:27:49Z",
       "delay_seconds": 19660,
       "runner_wait_seconds": 9
-    },
-    {
-      "run_id": 50472756595,
-      "source": "probe",
-      "cron": "0 4 * * *",
-      "hour_utc": 4,
-      "minute_utc": 0,
-      "kind": "top",
-      "scheduled_at": "2026-12-19T04:00:00Z",
-      "created_at": "2026-12-19T09:49:39Z",
-      "started_at": "2026-12-19T09:49:55Z",
-      "delay_seconds": 20979,
-      "runner_wait_seconds": 16
     }
   ],
   "months": [
