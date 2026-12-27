@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "repo": "PotatoPTT/actions-queue-watch",
-  "updated_at": "2026-12-27T16:43:58Z",
-  "total_probes": 1694,
+  "updated_at": "2026-12-27T16:50:58Z",
+  "total_probes": 1695,
   "tracked_days": 330,
   "peak_hours_utc": [
     0,
@@ -16,57 +16,57 @@
   ],
   "off_minute": 59,
   "latest": {
-    "run_id": 52139603485,
+    "run_id": 52140463436,
     "source": "probe",
-    "cron": "59 9 * * *",
-    "hour_utc": 9,
-    "minute_utc": 59,
-    "kind": "off",
-    "scheduled_at": "2026-12-27T09:59:00Z",
-    "created_at": "2026-12-27T16:43:47Z",
-    "started_at": "2026-12-27T16:43:55Z",
-    "delay_seconds": 24287,
+    "cron": "0 10 * * *",
+    "hour_utc": 10,
+    "minute_utc": 0,
+    "kind": "top",
+    "scheduled_at": "2026-12-27T10:00:00Z",
+    "created_at": "2026-12-27T16:50:48Z",
+    "started_at": "2026-12-27T16:50:56Z",
+    "delay_seconds": 24648,
     "runner_wait_seconds": 8
   },
   "windows": {
     "24h": {
       "count": 31,
-      "avg_s": 18276.5,
+      "avg_s": 18398.7,
       "median_s": 17786.0,
       "p95_s": 25586.5,
       "min_s": 10910,
       "max_s": 26062,
-      "top_avg_s": 18307.6,
+      "top_avg_s": 18472.3,
       "off_avg_s": 18187.0
     },
     "7d": {
       "count": 221,
-      "avg_s": 20951.4,
-      "median_s": 21407.0,
+      "avg_s": 20984.8,
+      "median_s": 21424.0,
       "p95_s": 28716.0,
       "min_s": 9512,
       "max_s": 35161,
-      "top_avg_s": 20956.1,
+      "top_avg_s": 21000.6,
       "off_avg_s": 20937.1
     },
     "30d": {
-      "count": 794,
-      "avg_s": 33325.3,
-      "median_s": 27237.5,
-      "p95_s": 67989.1,
+      "count": 795,
+      "avg_s": 33314.4,
+      "median_s": 27213.0,
+      "p95_s": 67987.9,
       "min_s": 145,
       "max_s": 86022,
-      "top_avg_s": 33414.2,
+      "top_avg_s": 33399.7,
       "off_avg_s": 33046.7
     },
     "all": {
-      "count": 1694,
-      "avg_s": 20313.7,
-      "median_s": 15304.0,
-      "p95_s": 58988.0,
+      "count": 1695,
+      "avg_s": 20316.3,
+      "median_s": 15348.0,
+      "p95_s": 58984.9,
       "min_s": 145,
       "max_s": 86022,
-      "top_avg_s": 18686.1,
+      "top_avg_s": 18690.0,
       "off_avg_s": 33046.7
     }
   },
@@ -4020,14 +4020,14 @@
       "off_avg_s": 17591.5
     },
     "2026-12-27": {
-      "count": 13,
-      "avg_s": 23522.2,
-      "median_s": 24287.0,
-      "p95_s": 26029.6,
+      "count": 14,
+      "avg_s": 23602.6,
+      "median_s": 24346.5,
+      "p95_s": 26026.9,
       "min_s": 17184,
       "max_s": 26062,
-      "top_count": 10,
-      "top_avg_s": 23257.9,
+      "top_count": 11,
+      "top_avg_s": 23384.3,
       "off_count": 3,
       "off_avg_s": 24403.3
     }
@@ -4747,10 +4747,10 @@
     },
     {
       "date": "2026-12-27",
-      "count": 13,
-      "avg_s": 23522.2,
-      "median_s": 24287.0,
-      "p95_s": 26029.6,
+      "count": 14,
+      "avg_s": 23602.6,
+      "median_s": 24346.5,
+      "p95_s": 26026.9,
       "max_s": 26062
     }
   ],
@@ -4990,18 +4990,18 @@
       "hour_utc": 10,
       "is_peak_slot": true,
       "all": {
-        "count": 29,
-        "avg_s": 36403.7,
-        "median_s": 31243.0,
-        "p95_s": 65005.8,
+        "count": 30,
+        "avg_s": 36011.8,
+        "median_s": 31106.5,
+        "p95_s": 64723.9,
         "min_s": 8356,
         "max_s": 77212
       },
       "top": {
-        "count": 28,
-        "avg_s": 37405.4,
-        "median_s": 31522.5,
-        "p95_s": 65287.7,
+        "count": 29,
+        "avg_s": 36965.5,
+        "median_s": 31243.0,
+        "p95_s": 65005.8,
         "min_s": 8571,
         "max_s": 77212
       },
@@ -5552,18 +5552,18 @@
       "hour_utc": 10,
       "is_peak_slot": true,
       "all": {
-        "count": 329,
-        "avg_s": 12436.5,
-        "median_s": 7402.0,
-        "p95_s": 35524.0,
+        "count": 330,
+        "avg_s": 12473.5,
+        "median_s": 7432.5,
+        "p95_s": 35510.5,
         "min_s": 819,
         "max_s": 77212
       },
       "top": {
-        "count": 328,
-        "avg_s": 12448.9,
-        "median_s": 7345.0,
-        "p95_s": 35537.5,
+        "count": 329,
+        "avg_s": 12486.0,
+        "median_s": 7402.0,
+        "p95_s": 35524.0,
         "min_s": 819,
         "max_s": 77212
       },
@@ -5955,24 +5955,24 @@
       "hour_utc": 10,
       "off_hour_utc": 9,
       "off_minute": 59,
-      "paired_days": 22,
+      "paired_days": 23,
       "top": {
-        "count": 22,
-        "avg_s": 39463.2,
-        "median_s": 33095.0,
-        "p95_s": 66979.1,
+        "count": 23,
+        "avg_s": 38819.1,
+        "median_s": 31243.0,
+        "p95_s": 66697.2,
         "min_s": 19441,
         "max_s": 77212
       },
       "off": {
-        "count": 22,
-        "avg_s": 38926.0,
-        "median_s": 32672.5,
-        "p95_s": 66713.5,
+        "count": 23,
+        "avg_s": 38289.5,
+        "median_s": 30683.0,
+        "p95_s": 66419.0,
         "min_s": 18981,
         "max_s": 76332
       },
-      "diff_s": -537.2,
+      "diff_s": -529.6,
       "diff_pct": -1.4
     },
     {
@@ -6073,6 +6073,19 @@
     }
   ],
   "recent": [
+    {
+      "run_id": 52140463436,
+      "source": "probe",
+      "cron": "0 10 * * *",
+      "hour_utc": 10,
+      "minute_utc": 0,
+      "kind": "top",
+      "scheduled_at": "2026-12-27T10:00:00Z",
+      "created_at": "2026-12-27T16:50:48Z",
+      "started_at": "2026-12-27T16:50:56Z",
+      "delay_seconds": 24648,
+      "runner_wait_seconds": 8
+    },
     {
       "run_id": 52139603485,
       "source": "probe",
@@ -6839,19 +6852,6 @@
       "started_at": "2026-12-25T19:28:52Z",
       "delay_seconds": 19784,
       "runner_wait_seconds": 8
-    },
-    {
-      "run_id": 51834769768,
-      "source": "probe",
-      "cron": "0 13 * * *",
-      "hour_utc": 13,
-      "minute_utc": 0,
-      "kind": "top",
-      "scheduled_at": "2026-12-25T13:00:00Z",
-      "created_at": "2026-12-25T19:13:53Z",
-      "started_at": "2026-12-25T19:14:00Z",
-      "delay_seconds": 22433,
-      "runner_wait_seconds": 7
     }
   ],
   "months": [
