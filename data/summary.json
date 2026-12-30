@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "repo": "PotatoPTT/actions-queue-watch",
-  "updated_at": "2026-12-30T20:06:28Z",
-  "total_probes": 1795,
+  "updated_at": "2026-12-30T20:27:45Z",
+  "total_probes": 1796,
   "tracked_days": 333,
   "peak_hours_utc": [
     0,
@@ -16,58 +16,58 @@
   ],
   "off_minute": 59,
   "latest": {
-    "run_id": 52829986534,
+    "run_id": 52833610998,
     "source": "probe",
-    "cron": "0 13 * * *",
+    "cron": "59 13 * * *",
     "hour_utc": 13,
-    "minute_utc": 0,
-    "kind": "top",
-    "scheduled_at": "2026-12-30T13:00:00Z",
-    "created_at": "2026-12-30T20:06:18Z",
-    "started_at": "2026-12-30T20:06:26Z",
-    "delay_seconds": 25578,
+    "minute_utc": 59,
+    "kind": "off",
+    "scheduled_at": "2026-12-30T13:59:00Z",
+    "created_at": "2026-12-30T20:27:36Z",
+    "started_at": "2026-12-30T20:27:44Z",
+    "delay_seconds": 23316,
     "runner_wait_seconds": 8
   },
   "windows": {
     "24h": {
-      "count": 33,
-      "avg_s": 23368.7,
-      "median_s": 25179.0,
-      "p95_s": 28181.8,
+      "count": 34,
+      "avg_s": 23367.1,
+      "median_s": 25119.0,
+      "p95_s": 28168.5,
       "min_s": 14774,
       "max_s": 28594,
       "top_avg_s": 23439.3,
-      "off_avg_s": 23148.0
+      "off_avg_s": 23166.7
     },
     "7d": {
       "count": 222,
-      "avg_s": 22250.3,
-      "median_s": 22673.0,
+      "avg_s": 22269.5,
+      "median_s": 22687.0,
       "p95_s": 34757.8,
       "min_s": 10910,
       "max_s": 39083,
-      "top_avg_s": 22288.4,
-      "off_avg_s": 22134.8
+      "top_avg_s": 22307.8,
+      "off_avg_s": 22155.9
     },
     "30d": {
-      "count": 886,
-      "avg_s": 32451.4,
-      "median_s": 26784.0,
-      "p95_s": 66714.8,
+      "count": 887,
+      "avg_s": 32441.1,
+      "median_s": 26760.0,
+      "p95_s": 66656.1,
       "min_s": 145,
       "max_s": 86022,
       "top_avg_s": 32551.7,
-      "off_avg_s": 32142.0
+      "off_avg_s": 32101.6
     },
     "all": {
-      "count": 1795,
-      "avg_s": 20581.3,
-      "median_s": 16128.0,
-      "p95_s": 58126.6,
+      "count": 1796,
+      "avg_s": 20582.8,
+      "median_s": 16138.5,
+      "p95_s": 58104.5,
       "min_s": 145,
       "max_s": 86022,
       "top_avg_s": 18991.5,
-      "off_avg_s": 32142.0
+      "off_avg_s": 32101.6
     }
   },
   "calendar": {
@@ -4056,16 +4056,16 @@
       "off_avg_s": 23980.8
     },
     "2026-12-30": {
-      "count": 18,
-      "avg_s": 26193.3,
-      "median_s": 26963.0,
-      "p95_s": 28379.8,
+      "count": 19,
+      "avg_s": 26041.8,
+      "median_s": 26957.0,
+      "p95_s": 28367.2,
       "min_s": 19501,
       "max_s": 28594,
       "top_count": 14,
       "top_avg_s": 25989.3,
-      "off_count": 4,
-      "off_avg_s": 26907.2
+      "off_count": 5,
+      "off_avg_s": 26189.0
     }
   },
   "daily_trend": [
@@ -4783,10 +4783,10 @@
     },
     {
       "date": "2026-12-30",
-      "count": 18,
-      "avg_s": 26193.3,
-      "median_s": 26963.0,
-      "p95_s": 28379.8,
+      "count": 19,
+      "avg_s": 26041.8,
+      "median_s": 26957.0,
+      "p95_s": 28367.2,
       "max_s": 28594
     }
   ],
@@ -5103,10 +5103,10 @@
       "hour_utc": 13,
       "is_peak_slot": false,
       "all": {
-        "count": 53,
-        "avg_s": 34448.9,
-        "median_s": 28387.0,
-        "p95_s": 62758.2,
+        "count": 54,
+        "avg_s": 34242.7,
+        "median_s": 27975.5,
+        "p95_s": 62751.0,
         "min_s": 9772,
         "max_s": 77935
       },
@@ -5140,10 +5140,10 @@
         "max_s": 76278
       },
       "off": {
-        "count": 25,
-        "avg_s": 34131.3,
-        "median_s": 27461.0,
-        "p95_s": 60709.4,
+        "count": 26,
+        "avg_s": 33715.3,
+        "median_s": 27337.0,
+        "p95_s": 60703.5,
         "min_s": 14270,
         "max_s": 75696
       }
@@ -5665,10 +5665,10 @@
       "hour_utc": 13,
       "is_peak_slot": false,
       "all": {
-        "count": 53,
-        "avg_s": 34448.9,
-        "median_s": 28387.0,
-        "p95_s": 62758.2,
+        "count": 54,
+        "avg_s": 34242.7,
+        "median_s": 27975.5,
+        "p95_s": 62751.0,
         "min_s": 9772,
         "max_s": 77935
       },
@@ -5702,10 +5702,10 @@
         "max_s": 76278
       },
       "off": {
-        "count": 25,
-        "avg_s": 34131.3,
-        "median_s": 27461.0,
-        "p95_s": 60709.4,
+        "count": 26,
+        "avg_s": 33715.3,
+        "median_s": 27337.0,
+        "p95_s": 60703.5,
         "min_s": 14270,
         "max_s": 75696
       }
@@ -6109,6 +6109,19 @@
     }
   ],
   "recent": [
+    {
+      "run_id": 52833610998,
+      "source": "probe",
+      "cron": "59 13 * * *",
+      "hour_utc": 13,
+      "minute_utc": 59,
+      "kind": "off",
+      "scheduled_at": "2026-12-30T13:59:00Z",
+      "created_at": "2026-12-30T20:27:36Z",
+      "started_at": "2026-12-30T20:27:44Z",
+      "delay_seconds": 23316,
+      "runner_wait_seconds": 8
+    },
     {
       "run_id": 52829986534,
       "source": "probe",
@@ -6875,19 +6888,6 @@
       "started_at": "2026-12-29T01:21:25Z",
       "delay_seconds": 26537,
       "runner_wait_seconds": 8
-    },
-    {
-      "run_id": 52420246892,
-      "source": "probe",
-      "cron": "0 17 * * *",
-      "hour_utc": 17,
-      "minute_utc": 0,
-      "kind": "top",
-      "scheduled_at": "2026-12-28T17:00:00Z",
-      "created_at": "2026-12-29T00:51:09Z",
-      "started_at": "2026-12-29T00:51:21Z",
-      "delay_seconds": 28269,
-      "runner_wait_seconds": 12
     }
   ],
   "months": [
