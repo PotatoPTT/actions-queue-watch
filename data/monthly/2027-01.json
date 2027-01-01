@@ -2,14 +2,14 @@
   "month": "2027-01",
   "days": {
     "2027-01-01": {
-      "count": 24,
-      "avg_s": 26589.7,
-      "median_s": 27841.0,
-      "p95_s": 30855.3,
+      "count": 25,
+      "avg_s": 26259.9,
+      "median_s": 27720.0,
+      "p95_s": 30843.8,
       "min_s": 18016,
       "max_s": 30935,
-      "top_count": 18,
-      "top_avg_s": 26664.7,
+      "top_count": 19,
+      "top_avg_s": 26226.8,
       "off_count": 6,
       "off_avg_s": 26364.7
     }
