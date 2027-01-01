@@ -132,6 +132,19 @@
       "runner_wait_seconds": 4
     },
     {
+      "run_id": 53170262666,
+      "source": "probe",
+      "cron": "59 8 * * *",
+      "hour_utc": 8,
+      "minute_utc": 59,
+      "kind": "off",
+      "scheduled_at": "2027-01-01T08:59:00Z",
+      "created_at": "2027-01-01T17:03:43Z",
+      "started_at": "2027-01-01T17:03:47Z",
+      "delay_seconds": 29083,
+      "runner_wait_seconds": 4
+    },
+    {
       "run_id": 53169694813,
       "source": "probe",
       "cron": "0 9 * * *",
