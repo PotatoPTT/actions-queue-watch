@@ -14,14 +14,14 @@
       "off_avg_s": 24048.1
     },
     "2027-01-02": {
-      "count": 4,
-      "avg_s": 22721.0,
-      "median_s": 23195.5,
-      "p95_s": 25323.2,
+      "count": 5,
+      "avg_s": 23238.2,
+      "median_s": 23789.0,
+      "p95_s": 25536.6,
       "min_s": 18899,
       "max_s": 25594,
-      "top_count": 4,
-      "top_avg_s": 22721.0,
+      "top_count": 5,
+      "top_avg_s": 23238.2,
       "off_count": 0,
       "off_avg_s": null
     }
